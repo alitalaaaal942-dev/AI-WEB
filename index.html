@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Draftline — Digital Systems Studio</title>
+<meta name="description" content="Draftline is a digital studio that drafts brand, product, and growth systems for ambitious companies. Brand identity, UI/UX, web development, and marketing infrastructure.">
+<meta name="keywords" content="digital agency, brand identity, ui ux design, web development, digital marketing, e-commerce">
+<meta name="author" content="Draftline Studio">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Draftline — Digital Systems Studio">
+<meta property="og:description" content="We draft the systems behind growing businesses — brand, product, and marketing infrastructure built to spec.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&h=630&fit=crop">
+<meta property="og:url" content="https://draftline.studio">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Draftline — Digital Systems Studio">
+<meta name="twitter:description" content="We draft the systems behind growing businesses.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&h=630&fit=crop">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<style>
+/* ============================================================
+   0. TOKENS — colour, type scale, spacing, motion
+   ============================================================ */
+:root{
+  /* colour */
+  --ink:        #14151b;
+  --ink-soft:   #5a5c68;
+  --paper:      #eeede6;
+  --paper-dim:  #e4e2d8;
+  --surface:    #ffffff;
+  --line:       #d8d6c9;
+  --line-strong:#b9b7a9;
+  --signal:     #3346ff;
+  --signal-ink: #1c2799;
+  --signal-tint:#e7e9ff;
+  --lime:       #cbff4d;
+  --success:    #1f7a45;
+  --warning:    #b3790f;
+  --error:      #c23b2b;
+
+  /* type */
+  --f-display: 'Fraunces', serif;
+  --f-body:    'Inter', sans-serif;
+  --f-mono:    'JetBrains Mono', monospace;
+
+  /* fluid type scale */
+  --step-hero: clamp(2.6rem, 4.2vw + 1.4rem, 6.4rem);
+  --step-h1:   clamp(2.1rem, 2.6vw + 1.2rem, 3.6rem);
+  --step-h2:   clamp(1.5rem, 1.4vw + 1rem, 2.2rem);
+  --step-h3:   clamp(1.15rem, 0.6vw + 0.95rem, 1.4rem);
+  --step-body: clamp(1rem, 0.2vw + 0.94rem, 1.09rem);
+  --step-small:clamp(0.78rem, 0.15vw + 0.74rem, 0.86rem);
+
+  /* spacing */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(4rem, 9vw, 8.5rem);
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+
+  --ease: cubic-bezier(.16,.84,.32,1);
+  --dur: .6s;
+
+  --maxw: 1320px;
+}
+
+@media (prefers-color-scheme: dark){ /* intentionally not switching theme — paper/ink is the brand */ }
+
+/* ============================================================
+   1. RESET
+   ============================================================ */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:var(--step-body);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; cursor:pointer; }
+ul{ margin:0; padding:0; list-style:none; }
+h1,h2,h3,h4,p{ margin:0; }
+.container{
+  width:100%;
+  max-width:var(--maxw);
+  margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+::selection{ background:var(--ink); color:var(--paper); }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+
+:focus-visible{ outline:2px solid var(--signal); outline-offset:3px; border-radius:2px; }
+
+/* skip link */
+.skip-link{
+  position:absolute; left:1rem; top:-60px; z-index:999;
+  background:var(--ink); color:var(--paper); padding:.7rem 1.2rem; border-radius:var(--radius-s);
+  transition:top .2s var(--ease);
+}
+.skip-link:focus{ top:1rem; }
+
+/* ============================================================
+   2. SHARED UI PARTS
+   ============================================================ */
+.eyebrow{
+  display:inline-flex; align-items:center; gap:.55rem;
+  font-family:var(--f-mono); font-size:var(--step-small);
+  letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft);
+}
+.eyebrow::before{
+  content:''; width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none;
+}
+.section-head{
+  display:flex; flex-direction:column; gap:1.1rem;
+  max-width:46rem; margin-bottom:clamp(2.4rem,5vw,4rem);
+}
+.section-head h2{
+  font-family:var(--f-display); font-size:var(--step-h1); font-weight:500; line-height:1.08;
+  letter-spacing:-.01em;
+}
+.section-head p{ color:var(--ink-soft); font-size:var(--step-body); max-width:38rem; }
+.section-head.center{ margin-inline:auto; text-align:center; align-items:center; }
+
+.btn{
+  position:relative; overflow:hidden; isolation:isolate;
+  display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+  padding:1rem 1.7rem; border-radius:100px; border:1px solid transparent;
+  font-family:var(--f-body); font-weight:600; font-size:.95rem; letter-spacing:.01em;
+  white-space:nowrap; transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s var(--ease), color .3s var(--ease);
+}
+.btn:active{ transform:scale(.97); }
+.btn-primary{ background:var(--ink); color:var(--paper); }
+.btn-primary:hover{ box-shadow:0 10px 30px -8px rgba(20,21,27,.45); transform:translateY(-2px); }
+.btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line-strong); }
+.btn-ghost:hover{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.btn-block{ background:var(--signal); color:#fff; }
+.btn-block:hover{ background:var(--signal-ink); box-shadow:0 10px 30px -8px rgba(51,70,255,.45); transform:translateY(-2px); }
+.btn-sm{ padding:.7rem 1.2rem; font-size:.85rem; }
+.btn .ripple{
+  position:absolute; border-radius:50%; background:rgba(255,255,255,.5); transform:scale(0);
+  animation:ripple .6s ease-out forwards; pointer-events:none; z-index:-1;
+}
+@keyframes ripple{ to{ transform:scale(3.2); opacity:0; } }
+
+.tag{
+  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.05em; text-transform:uppercase;
+  padding:.3rem .6rem; border:1px solid var(--line-strong); border-radius:100px; color:var(--ink-soft);
+}
+
+/* reveal-on-scroll */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+.reveal-stagger > *{ transition-delay:calc(var(--i,0) * 90ms); }
+
+/* ============================================================
+   3. HEADER / NAV
+   ============================================================ */
+.site-header{
+  position:fixed; inset-inline:0; top:0; z-index:200;
+  padding-block:1.3rem;
+  transition:padding .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.site-header.scrolled{
+  padding-block:.75rem;
+  background:rgba(238,237,230,.82);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom-color:var(--line);
+}
+.nav-row{ display:flex; align-items:center; justify-content:space-between; gap:1.5rem; }
+.logo{ display:flex; align-items:center; gap:.6rem; font-family:var(--f-display); font-weight:600; font-size:1.28rem; letter-spacing:-.01em; }
+.logo .mark{
+  width:30px; height:30px; border-radius:8px; background:var(--ink); color:var(--paper);
+  display:grid; place-items:center; font-family:var(--f-mono); font-size:.8rem; flex:none;
+}
+.nav-links{ display:flex; align-items:center; gap:clamp(1.2rem,2vw,2.2rem); }
+.nav-links a{
+  font-size:.92rem; font-weight:500; color:var(--ink-soft); position:relative; padding-block:.2rem;
+  transition:color .25s;
+}
+.nav-links a::after{
+  content:''; position:absolute; left:0; right:100%; bottom:-2px; height:1px; background:var(--ink);
+  transition:right .3s var(--ease);
+}
+.nav-links a:hover{ color:var(--ink); }
+.nav-links a:hover::after{ right:0; }
+.nav-cta{ display:flex; align-items:center; gap:1rem; }
+.nav-cta .btn{ display:none; }
+
+.hamburger{
+  display:flex; flex-direction:column; justify-content:center; gap:5px;
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--line-strong); background:transparent;
+  align-items:center;
+}
+.hamburger span{ width:16px; height:2px; background:var(--ink); transition:transform .35s var(--ease), opacity .25s; }
+.hamburger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.hamburger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.hamburger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+.mobile-menu{
+  position:fixed; inset:0; z-index:190; background:var(--paper);
+  display:flex; flex-direction:column; justify-content:center; gap:0;
+  padding:6rem var(--gutter) 3rem;
+  transform:translateY(-100%); transition:transform .5s var(--ease);
+}
+.mobile-menu.open{ transform:translateY(0); }
+.mobile-menu a{
+  font-family:var(--f-display); font-size:clamp(1.8rem,7vw,2.6rem); font-weight:500; padding-block:.6rem;
+  border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;
+}
+.mobile-menu .btn{ margin-top:2rem; align-self:flex-start; }
+
+/* ============================================================
+   4. HERO
+   ============================================================ */
+.hero{
+  position:relative; padding-top:clamp(7.5rem,14vw,11rem); padding-bottom:clamp(4rem,8vw,6rem);
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute; inset:0; z-index:-1;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 100%);
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 100%);
+  opacity:.7;
+}
+.hero-mark{
+  position:absolute; font-family:var(--f-mono); font-size:.72rem; color:var(--ink-soft);
+  display:flex; align-items:center; gap:.4rem; letter-spacing:.04em;
+}
+.hero-mark::before{ content:'+'; color:var(--signal); font-size:1rem; }
+.hero-mark.m1{ top:18%; left:6%; animation:float 7s ease-in-out infinite; }
+.hero-mark.m2{ top:30%; right:8%; animation:float 8s ease-in-out infinite 1s; }
+.hero-mark.m3{ bottom:12%; left:12%; animation:float 6.5s ease-in-out infinite .5s; }
+@keyframes float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
+
+.hero-inner{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:1.9rem; }
+.hero-inner .eyebrow{ justify-content:center; }
+.hero h1{
+  font-family:var(--f-display); font-weight:500; font-size:var(--step-hero); line-height:1.01;
+  letter-spacing:-.02em; max-width:19ch;
+}
+.hero h1 em{ font-style:italic; color:var(--signal); font-weight:400; }
+.hero-lede{ max-width:38rem; color:var(--ink-soft); font-size:clamp(1rem,.4vw + .95rem,1.2rem); }
+.hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-top:.5rem; }
+
+.hero-stats{
+  margin-top:clamp(3rem,6vw,5rem); width:100%;
+  display:grid; grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.hero-stats .stat{
+  padding:1.6rem 1rem; text-align:center; border-right:1px solid var(--line);
+}
+.hero-stats .stat:last-child{ border-right:none; }
+.stat-num{
+  font-family:var(--f-display); font-size:clamp(2rem,3.4vw,3rem); font-weight:600; letter-spacing:-.02em;
+  display:flex; align-items:baseline; justify-content:center; gap:.15rem;
+}
+.stat-num .suffix{ font-size:.55em; color:var(--signal); }
+.stat-label{ font-family:var(--f-mono); font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin-top:.4rem; }
+
+/* ============================================================
+   5. SERVICES
+   ============================================================ */
+.services-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line); border-radius:var(--radius-l); overflow:hidden;
+}
+.service-card{
+  background:var(--surface); padding:clamp(1.8rem,2.5vw,2.6rem); display:flex; flex-direction:column; gap:1.1rem;
+  transition:background .4s var(--ease);
+  position:relative;
+}
+.service-card:hover{ background:var(--paper-dim); }
+.service-top{ display:flex; justify-content:space-between; align-items:flex-start; }
+.service-icon{
+  width:52px; height:52px; border-radius:var(--radius-s); background:var(--ink); color:var(--paper);
+  display:grid; place-items:center; font-size:1.2rem; transition:transform .4s var(--ease), background .4s var(--ease);
+}
+.service-card:hover .service-icon{ transform:rotate(-8deg) scale(1.05); background:var(--signal); }
+.service-code{ font-family:var(--f-mono); font-size:.72rem; color:var(--ink-soft); letter-spacing:.05em; }
+.service-card h3{ font-family:var(--f-display); font-size:var(--step-h3); font-weight:500; }
+.service-card p{ color:var(--ink-soft); font-size:.94rem; }
+.service-feats{ display:flex; flex-direction:column; gap:.45rem; margin-top:.2rem; }
+.service-feats li{ font-size:.85rem; color:var(--ink-soft); display:flex; gap:.55rem; align-items:baseline; }
+.service-feats li::before{ content:'—'; color:var(--signal); flex:none; }
+.service-link{ margin-top:auto; display:inline-flex; align-items:center; gap:.5rem; font-weight:600; font-size:.88rem; padding-top:.6rem; }
+.service-link i{ transition:transform .3s var(--ease); }
+.service-card:hover .service-link i{ transform:translateX(4px); }
+
+/* ============================================================
+   6. WHY CHOOSE US
+   ============================================================ */
+.why-wrap{ display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
+.why-list{ display:flex; flex-direction:column; }
+.why-item{
+  display:flex; gap:1.3rem; padding-block:1.5rem; border-top:1px solid var(--line);
+  transition:padding-left .35s var(--ease);
+}
+.why-item:last-child{ border-bottom:1px solid var(--line); }
+.why-item:hover{ padding-left:.6rem; }
+.why-num{ font-family:var(--f-mono); color:var(--signal); font-size:.85rem; flex:none; padding-top:.2rem; }
+.why-copy h3{ font-family:var(--f-display); font-weight:500; font-size:1.15rem; margin-bottom:.35rem; }
+.why-copy p{ color:var(--ink-soft); font-size:.92rem; }
+.why-panel{
+  background:var(--ink); color:var(--paper); border-radius:var(--radius-l); padding:clamp(2rem,4vw,3rem);
+  position:sticky; top:7rem; overflow:hidden; isolation:isolate;
+}
+.why-panel::before{
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(circle at 30% 20%, rgba(51,70,255,.55), transparent 60%);
+}
+.why-panel h3{ font-family:var(--f-display); font-size:var(--step-h2); font-weight:500; margin-bottom:1rem; }
+.why-panel p{ color:#c7c7cf; font-size:.95rem; margin-bottom:1.6rem; }
+.why-quote{ border-left:2px solid var(--lime); padding-left:1.1rem; font-family:var(--f-display); font-style:italic; font-size:1.15rem; }
+
+/* ============================================================
+   7. PORTFOLIO — case file dossiers
+   ============================================================ */
+.case-file{
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.6rem,3vw,3.2rem); align-items:center;
+  padding-block:clamp(2.4rem,5vw,4rem); border-top:1px solid var(--line);
+}
+.case-file:last-child{ border-bottom:1px solid var(--line); }
+.case-file:nth-child(even) .case-media{ order:2; }
+.case-media{
+  aspect-ratio:4/3; border-radius:var(--radius-m); overflow:hidden; position:relative;
+  background:var(--surface); border:1px solid var(--line);
+}
+.case-media img{ width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease); }
+.case-file:hover .case-media img{ transform:scale(1.05); }
+.case-media .case-tag{
+  position:absolute; top:1rem; left:1rem; background:var(--surface); z-index:2;
+}
+.case-fields{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-block:1.4rem 1.6rem; }
+.case-field span{ display:block; font-family:var(--f-mono); font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:.35rem; }
+.case-field p{ font-size:.88rem; }
+.case-title{ font-family:var(--f-display); font-size:var(--step-h2); font-weight:500; margin-bottom:.6rem; letter-spacing:-.01em; }
+.case-industry{ color:var(--ink-soft); margin-bottom:.2rem; }
+
+/* ============================================================
+   8. PROCESS
+   ============================================================ */
+.process-line{ position:relative; }
+.process-track{
+  position:absolute; left:27px; top:14px; bottom:14px; width:2px; background:var(--line);
+}
+.process-track-fill{
+  position:absolute; left:0; top:0; width:100%; height:0%; background:var(--signal);
+  transition:height 1.4s var(--ease);
+}
+.process-step{ display:flex; gap:1.8rem; padding-block:1.7rem; position:relative; }
+.process-dot{
+  width:56px; height:56px; border-radius:50%; background:var(--surface); border:1px solid var(--line-strong);
+  display:grid; place-items:center; font-family:var(--f-mono); font-size:.85rem; flex:none; z-index:1;
+  transition:background .4s, color .4s, border-color .4s;
+}
+.process-step.is-visible .process-dot{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.process-copy h3{ font-family:var(--f-display); font-size:1.35rem; font-weight:500; margin-bottom:.4rem; }
+.process-copy p{ color:var(--ink-soft); max-width:34rem; }
+
+/* ============================================================
+   9. TESTIMONIALS
+   ============================================================ */
+.testi-wrap{ position:relative; max-width:52rem; margin-inline:auto; text-align:center; }
+.testi-slide{ display:none; flex-direction:column; align-items:center; gap:1.6rem; }
+.testi-slide.active{ display:flex; animation:fadeUp .6s var(--ease); }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:translateY(0);} }
+.testi-quote{ font-family:var(--f-display); font-weight:400; font-style:italic; font-size:clamp(1.3rem,2vw,1.8rem); line-height:1.35; }
+.testi-person{ display:flex; align-items:center; gap:.9rem; }
+.testi-avatar{ width:48px; height:48px; border-radius:50%; object-fit:cover; }
+.testi-name{ font-weight:600; }
+.testi-role{ color:var(--ink-soft); font-size:.85rem; }
+.testi-nav{ display:flex; justify-content:center; gap:.9rem; margin-top:2.2rem; }
+.testi-dot{ width:9px; height:9px; border-radius:50%; background:var(--line-strong); border:none; padding:0; transition:background .3s, transform .3s; }
+.testi-dot.active{ background:var(--signal); transform:scale(1.3); }
+.testi-arrow{
+  position:absolute; top:38%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%;
+  border:1px solid var(--line-strong); background:var(--surface); display:grid; place-items:center; transition:background .3s, color .3s;
+}
+.testi-arrow:hover{ background:var(--ink); color:var(--paper); }
+.testi-arrow.prev{ left:-10px; } .testi-arrow.next{ right:-10px; }
+
+/* ============================================================
+   10. PRICING
+   ============================================================ */
+.pricing-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; align-items:stretch; }
+.price-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-l);
+  padding:clamp(1.8rem,2.5vw,2.4rem); display:flex; flex-direction:column; gap:1.4rem;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s;
+}
+.price-card:hover{ transform:translateY(-6px); box-shadow:0 24px 50px -20px rgba(20,21,27,.2); }
+.price-card.featured{ background:var(--ink); color:var(--paper); border-color:var(--ink); position:relative; }
+.price-card.featured .price-desc,
+.price-card.featured .price-feats li{ color:#c7c7cf; }
+.price-card.featured .price-feats li::before{ color:var(--lime); }
+.price-badge{
+  position:absolute; top:-14px; right:1.6rem; background:var(--lime); color:var(--ink);
+  font-family:var(--f-mono); font-size:.7rem; letter-spacing:.05em; text-transform:uppercase;
+  padding:.4rem .8rem; border-radius:100px; font-weight:700;
+}
+.price-name{ font-family:var(--f-mono); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:inherit; opacity:.75; }
+.price-amount{ font-family:var(--f-display); font-size:clamp(2.1rem,3vw,2.7rem); font-weight:500; display:flex; align-items:baseline; gap:.4rem; }
+.price-amount .per{ font-size:.9rem; font-weight:400; opacity:.65; font-family:var(--f-body); }
+.price-desc{ color:var(--ink-soft); font-size:.9rem; }
+.price-feats{ display:flex; flex-direction:column; gap:.7rem; }
+.price-feats li{ font-size:.9rem; display:flex; gap:.6rem; align-items:flex-start; }
+.price-feats li::before{ content:'\f00c'; font-family:'Font Awesome 6 Free'; font-weight:900; color:var(--signal); font-size:.75rem; margin-top:.2rem; }
+.price-card .btn{ margin-top:auto; width:100%; }
+
+/* ============================================================
+   11. FAQ
+   ============================================================ */
+.faq-list{ max-width:48rem; margin-inline:auto; }
+.faq-item{ border-top:1px solid var(--line); }
+.faq-item:last-child{ border-bottom:1px solid var(--line); }
+.faq-q{
+  width:100%; background:none; border:none; text-align:left; display:flex; justify-content:space-between; align-items:center;
+  gap:1rem; padding-block:1.3rem; font-family:var(--f-display); font-size:1.08rem; font-weight:500; color:var(--ink);
+}
+.faq-q i{ transition:transform .35s var(--ease); flex:none; color:var(--signal); }
+.faq-item.open .faq-q i{ transform:rotate(45deg); }
+.faq-a{ max-height:0; overflow:hidden; transition:max-height .45s var(--ease); }
+.faq-a p{ padding-bottom:1.4rem; color:var(--ink-soft); max-width:40rem; font-size:.94rem; }
+
+/* ============================================================
+   12. ABOUT
+   ============================================================ */
+.about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,4rem); }
+.about-copy p{ color:var(--ink-soft); margin-bottom:1.1rem; }
+.about-values{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; margin-top:1.6rem; }
+.value-item{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-m); padding:1.3rem; }
+.value-item i{ color:var(--signal); margin-bottom:.6rem; display:block; font-size:1.1rem; }
+.value-item h4{ font-family:var(--f-display); font-weight:500; margin-bottom:.3rem; }
+.value-item p{ font-size:.85rem; color:var(--ink-soft); margin:0; }
+.about-timeline{ display:flex; flex-direction:column; gap:0; }
+.tl-item{ display:flex; gap:1.2rem; border-top:1px solid var(--line); padding-block:1.3rem; }
+.tl-item:last-child{ border-bottom:1px solid var(--line); }
+.tl-year{ font-family:var(--f-mono); color:var(--signal); flex:none; width:4.2rem; }
+.tl-copy h4{ font-weight:600; margin-bottom:.2rem; }
+.tl-copy p{ color:var(--ink-soft); font-size:.88rem; margin:0; }
+
+/* ============================================================
+   13. CONTACT
+   ============================================================ */
+.contact-grid{ display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(2rem,5vw,4rem); }
+.contact-info h2{ font-family:var(--f-display); font-size:var(--step-h1); font-weight:500; margin-bottom:1.1rem; letter-spacing:-.01em; }
+.contact-info p{ color:var(--ink-soft); margin-bottom:2rem; max-width:30rem; }
+.contact-line{ display:flex; align-items:center; gap:.9rem; padding-block:.9rem; border-top:1px solid var(--line); }
+.contact-line:last-of-type{ border-bottom:1px solid var(--line); }
+.contact-line i{ width:22px; color:var(--signal); }
+.social-row{ display:flex; gap:.8rem; margin-top:1.8rem; }
+.social-row a{
+  width:42px; height:42px; border:1px solid var(--line-strong); border-radius:50%; display:grid; place-items:center;
+  transition:background .3s, color .3s, transform .3s;
+}
+.social-row a:hover{ background:var(--ink); color:var(--paper); transform:translateY(-3px); }
+
+.contact-form{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-l); padding:clamp(1.8rem,3vw,2.6rem); }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.field{ margin-bottom:1.2rem; display:flex; flex-direction:column; gap:.5rem; }
+.field label{ font-size:.82rem; font-weight:600; }
+.field input, .field textarea{
+  border:1px solid var(--line-strong); background:var(--paper); border-radius:var(--radius-s);
+  padding:.85rem 1rem; font:inherit; color:var(--ink); transition:border-color .25s, box-shadow .25s;
+}
+.field input:focus, .field textarea:focus{ border-color:var(--signal); box-shadow:0 0 0 3px var(--signal-tint); outline:none; }
+.field textarea{ resize:vertical; min-height:120px; }
+.form-note{ font-size:.8rem; color:var(--ink-soft); margin-top:.8rem; }
+.form-success{
+  display:none; align-items:center; gap:.7rem; background:var(--signal-tint); color:var(--signal-ink);
+  padding:1rem 1.2rem; border-radius:var(--radius-s); font-size:.9rem; margin-top:1rem;
+}
+.form-success.show{ display:flex; }
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+.site-footer{ background:var(--ink); color:var(--paper); padding-block:clamp(3.5rem,6vw,5.5rem) 2rem; }
+.footer-top{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:clamp(2rem,4vw,3rem); padding-bottom:clamp(2.5rem,5vw,4rem); border-bottom:1px solid rgba(255,255,255,.12); }
+.footer-brand .logo{ color:var(--paper); }
+.footer-brand .logo .mark{ background:var(--paper); color:var(--ink); }
+.footer-brand p{ color:#a9a9b3; margin-top:1rem; max-width:22rem; font-size:.92rem; }
+.footer-col h4{ font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:#8b8b96; margin-bottom:1.1rem; }
+.footer-col ul{ display:flex; flex-direction:column; gap:.7rem; }
+.footer-col a{ color:#c7c7cf; font-size:.92rem; transition:color .25s; }
+.footer-col a:hover{ color:var(--paper); }
+.newsletter-form{ display:flex; gap:.5rem; margin-top:.4rem; }
+.newsletter-form input{
+  flex:1; min-width:0; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18); border-radius:100px;
+  padding:.75rem 1.1rem; color:var(--paper); font:inherit;
+}
+.newsletter-form input::placeholder{ color:#8b8b96; }
+.newsletter-form button{
+  width:44px; height:44px; border-radius:50%; background:var(--signal); color:#fff; border:none; flex:none; display:grid; place-items:center;
+  transition:background .3s;
+}
+.newsletter-form button:hover{ background:var(--lime); color:var(--ink); }
+.footer-bottom{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-top:1.8rem; color:#8b8b96; font-size:.82rem; }
+.footer-bottom .social-row a{ border-color:rgba(255,255,255,.18); color:var(--paper); width:36px; height:36px; }
+
+/* ============================================================
+   15. UTILITIES / GENERIC SECTION SPACING
+   ============================================================ */
+section{ padding-block:var(--section-y); }
+.bordered-top{ border-top:1px solid var(--line); }
+.bg-surface{ background:var(--surface); }
+
+/* ============================================================
+   16. RESPONSIVE — large desktop refinement
+   ============================================================ */
+@media (min-width:1600px){
+  :root{ --maxw:1500px; }
+}
+
+/* laptop / small desktop */
+@media (max-width:1180px){
+  .why-panel{ position:static; }
+}
+
+/* tablet landscape */
+@media (max-width:1024px){
+  .services-grid{ grid-template-columns:repeat(2,1fr); }
+  .why-wrap{ grid-template-columns:1fr; }
+  .about-grid{ grid-template-columns:1fr; }
+  .pricing-grid{ grid-template-columns:1fr; max-width:26rem; margin-inline:auto; }
+}
+
+/* tablet portrait / nav breakpoint */
+@media (max-width:900px){
+  .nav-links{ display:none; }
+  .nav-cta .btn{ display:none; }
+  .hamburger{ display:flex; }
+}
+@media (min-width:901px){
+  .nav-cta .btn{ display:inline-flex; }
+  .mobile-menu, .hamburger{ display:none; }
+}
+
+@media (max-width:820px){
+  .contact-grid{ grid-template-columns:1fr; }
+  .case-file{ grid-template-columns:1fr; }
+  .case-file:nth-child(even) .case-media{ order:0; }
+  .form-row{ grid-template-columns:1fr; }
+}
+
+@media (max-width:768px){
+  .hero-stats{ grid-template-columns:1fr; }
+  .hero-stats .stat{ border-right:none; border-bottom:1px solid var(--line); }
+  .hero-stats .stat:last-child{ border-bottom:none; }
+  .footer-top{ grid-template-columns:1fr 1fr; }
+}
+
+@media (max-width:600px){
+  .services-grid{ grid-template-columns:1fr; }
+  .case-fields{ grid-template-columns:1fr 1fr; }
+  .about-values{ grid-template-columns:1fr; }
+  .footer-top{ grid-template-columns:1fr; }
+  .testi-arrow{ display:none; }
+}
+
+@media (max-width:420px){
+  .case-fields{ grid-template-columns:1fr; }
+  .hero-mark{ display:none; }
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+  <div class="container nav-row">
+    <a href="#home" class="logo"><span class="mark" aria-hidden="true">DL</span>Draftline</a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary btn-sm">Start a project</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#work">Work</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-primary">Start a project</a>
+</nav>
+
+<main id="main">
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <span class="hero-mark m1" aria-hidden="true">FIG. A — SYSTEM</span>
+    <span class="hero-mark m2" aria-hidden="true">FIG. B — GROWTH</span>
+    <span class="hero-mark m3" aria-hidden="true">EST. 2016</span>
+
+    <div class="container hero-inner">
+      <span class="eyebrow">Digital systems studio</span>
+      <h1 class="reveal is-visible">We draft the systems <em>behind</em> growing businesses.</h1>
+      <p class="hero-lede">Draftline is a design and engineering studio for founders who treat brand, product, and growth as one connected system — not three separate vendors. Every engagement starts with a spec, not a mood board.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book a meeting <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="#work" class="btn btn-ghost">View portfolio</a>
+      </div>
+
+      <div class="hero-stats" role="list">
+        <div class="stat" role="listitem">
+          <div class="stat-num"><span class="counter" data-target="500">0</span><span class="suffix">+</span></div>
+          <div class="stat-label">Projects shipped</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-num"><span class="counter" data-target="120">0</span><span class="suffix">+</span></div>
+          <div class="stat-label">Active clients</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-num"><span class="counter" data-target="98">0</span><span class="suffix">%</span></div>
+          <div class="stat-label">Client satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES
+       ============================================================ -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">What we build</span>
+        <h2>Six disciplines, one spec sheet.</h2>
+        <p>Every service is scoped, priced, and delivered like an engineering drawing — clear inputs, clear outputs, no surprises.</p>
+      </div>
+
+      <div class="services-grid reveal">
+        <!-- Service 1 -->
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="fa-solid fa-swatchbook" aria-hidden="true"></i></div>
+            <span class="service-code">SPEC—01</span>
+          </div>
+          <h3>Brand Identity Design</h3>
+          <p>A visual system built to hold up across every surface your business touches, from favicon to freight truck.</p>
+          <ul class="service-feats">
+            <li>Logo design</li>
+            <li>Brand strategy</li>
+            <li>Visual identity systems</li>
+          </ul>
+          <a href="#contact" class="service-link">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+            <span class="service-code">SPEC—02</span>
+          </div>
+          <h3>UI / UX Design</h3>
+          <p>Interfaces drafted from user flows first, pixels second — so the product feels obvious before it looks beautiful.</p>
+          <ul class="service-feats">
+            <li>Product design</li>
+            <li>Design systems</li>
+            <li>Usability testing</li>
+          </ul>
+          <a href="#contact" class="service-link">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <span class="service-code">SPEC—03</span>
+          </div>
+          <h3>Website Development</h3>
+          <p>Fast, accessible, maintainable builds on modern stacks — engineered to be handed off, not held hostage.</p>
+          <ul class="service-feats">
+            <li>Custom web apps</li>
+            <li>CMS integration</li>
+            <li>Performance tuning</li>
+          </ul>
+          <a href="#contact" class="service-link">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></div>
+            <span class="service-code">SPEC—04</span>
+          </div>
+          <h3>Digital Marketing</h3>
+          <p>Acquisition systems tuned by channel, not vanity metrics — built to compound rather than spike and fade.</p>
+          <ul class="service-feats">
+            <li>Paid media</li>
+            <li>SEO & content</li>
+            <li>Lifecycle email</li>
+          </ul>
+          <a href="#contact" class="service-link">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <!-- Service 5 -->
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+            <span class="service-code">SPEC—05</span>
+          </div>
+          <h3>Prompt Engineering</h3>
+          <p>Applied AI workflows for support, research, and content — specced against real edge cases, not demos.</p>
+          <ul class="service-feats">
+            <li>Workflow automation</li>
+            <li>Model evaluation</li>
+            <li>Internal tooling</li>
+          </ul>
+          <a href="#contact" class="service-link">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <!-- Service 6 -->
+        <article class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div>
+            <span class="service-code">SPEC—06</span>
+          </div>
+          <h3>E-Commerce Solutions</h3>
+          <p>Storefronts and checkout flows built for conversion and built to survive a traffic spike on launch day.</p>
+          <ul class="service-feats">
+            <li>Storefront builds</li>
+            <li>Checkout optimisation</li>
+            <li>Inventory integration</li>
+          </ul>
+          <a href="#contact" class="service-link">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY CHOOSE US
+       ============================================================ -->
+  <section class="bordered-top bg-surface" id="why">
+    <div class="container why-wrap">
+      <div>
+        <div class="section-head reveal" style="margin-bottom:2rem;">
+          <span class="eyebrow">Why Draftline</span>
+          <h2>Five reasons founders stay past the first project.</h2>
+        </div>
+        <div class="why-list reveal">
+          <div class="why-item">
+            <span class="why-num">01</span>
+            <div class="why-copy"><h3>Creative team</h3><p>Senior designers and engineers only — no junior hand-offs mid-project.</p></div>
+          </div>
+          <div class="why-item">
+            <span class="why-num">02</span>
+            <div class="why-copy"><h3>Fast delivery</h3><p>Fixed-length sprints with visible progress, not open-ended retainers.</p></div>
+          </div>
+          <div class="why-item">
+            <span class="why-num">03</span>
+            <div class="why-copy"><h3>Premium design</h3><p>Every deliverable held to the same bar we'd put our own name on.</p></div>
+          </div>
+          <div class="why-item">
+            <span class="why-num">04</span>
+            <div class="why-copy"><h3>Affordable pricing</h3><p>Transparent, fixed-scope quotes — no hourly surprises at invoice time.</p></div>
+          </div>
+          <div class="why-item">
+            <span class="why-num">05</span>
+            <div class="why-copy"><h3>24/7 support</h3><p>A direct line to your team, not a ticket queue, for the life of the project.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="why-panel reveal">
+        <span class="tag" style="border-color:rgba(255,255,255,.25); color:#c7c7cf;">Client note</span>
+        <h3 style="margin-top:1.2rem;">"They shipped in six weeks what our last agency scoped for six months."</h3>
+        <p>Draftline redesigned our checkout and cut cart abandonment by 31% in the first quarter alone.</p>
+        <div class="why-quote">— Head of Growth, mid-market retail client</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PORTFOLIO
+       ============================================================ -->
+  <section id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected work</span>
+        <h2>Case files, not highlight reels.</h2>
+        <p>Four projects, laid out the way we brief them internally: industry, challenge, solution, result.</p>
+      </div>
+
+      <!-- Case 01 -->
+      <article class="case-file reveal">
+        <div class="case-media">
+          <span class="tag case-tag">CASE FILE / 01</span>
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&h=675&fit=crop&auto=format" alt="Dashboard interface design for a fintech analytics platform" loading="lazy">
+        </div>
+        <div>
+          <p class="case-industry">Fintech · Analytics platform</p>
+          <h3 class="case-title">Northline Capital</h3>
+          <div class="case-fields">
+            <div class="case-field"><span>Challenge</span><p>Legacy dashboard buried key metrics three clicks deep.</p></div>
+            <div class="case-field"><span>Solution</span><p>Rebuilt the information architecture and UI system from zero.</p></div>
+            <div class="case-field"><span>Result</span><p>42% faster task completion in usability testing.</p></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost btn-sm">View case study <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+      </article>
+
+      <!-- Case 02 -->
+      <article class="case-file reveal">
+        <div class="case-media">
+          <span class="tag case-tag">CASE FILE / 02</span>
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&h=675&fit=crop&auto=format" alt="Brand identity mockups for a specialty coffee roaster" loading="lazy">
+        </div>
+        <div>
+          <p class="case-industry">Retail · Specialty coffee</p>
+          <h3 class="case-title">Almanac Roasters</h3>
+          <div class="case-fields">
+            <div class="case-field"><span>Challenge</span><p>Brand looked identical to five competitors on the same shelf.</p></div>
+            <div class="case-field"><span>Solution</span><p>New identity system built around a proprietary roast-map motif.</p></div>
+            <div class="case-field"><span>Result</span><p>Wholesale orders up 60% within two seasons.</p></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost btn-sm">View case study <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+      </article>
+
+      <!-- Case 03 -->
+      <article class="case-file reveal">
+        <div class="case-media">
+          <span class="tag case-tag">CASE FILE / 03</span>
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&h=675&fit=crop&auto=format" alt="E-commerce storefront redesign for an outdoor gear brand" loading="lazy">
+        </div>
+        <div>
+          <p class="case-industry">E-commerce · Outdoor gear</p>
+          <h3 class="case-title">Fieldward Supply Co.</h3>
+          <div class="case-fields">
+            <div class="case-field"><span>Challenge</span><p>Checkout abandonment sitting above industry benchmark.</p></div>
+            <div class="case-field"><span>Solution</span><p>Rebuilt checkout flow and simplified shipping logic end to end.</p></div>
+            <div class="case-field"><span>Result</span><p>31% drop in cart abandonment in the first quarter.</p></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost btn-sm">View case study <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+      </article>
+
+      <!-- Case 04 -->
+      <article class="case-file reveal">
+        <div class="case-media">
+          <span class="tag case-tag">CASE FILE / 04</span>
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&h=675&fit=crop&auto=format" alt="Marketing site redesign for a B2B SaaS company" loading="lazy">
+        </div>
+        <div>
+          <p class="case-industry">SaaS · B2B workflow tools</p>
+          <h3 class="case-title">Ledgerly</h3>
+          <div class="case-fields">
+            <div class="case-field"><span>Challenge</span><p>Marketing site converting well below trial-to-paid targets.</p></div>
+            <div class="case-field"><span>Solution</span><p>New narrative structure paired with a lifecycle email system.</p></div>
+            <div class="case-field"><span>Result</span><p>2.3x increase in qualified demo requests.</p></div>
+          </div>
+          <a href="#contact" class="btn btn-ghost btn-sm">View case study <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESS
+       ============================================================ -->
+  <section class="bordered-top bg-surface" id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">How we work</span>
+        <h2>Five stages, one shared timeline.</h2>
+        <p>Every engagement runs on the same sequence, whether it's a two-week sprint or a six-month build.</p>
+      </div>
+
+      <div class="process-line" id="processLine">
+        <div class="process-track"><div class="process-track-fill" id="processFill"></div></div>
+
+        <div class="process-step" data-step>
+          <div class="process-dot">01</div>
+          <div class="process-copy"><h3>Discover</h3><p>Stakeholder interviews, competitive audit, and a working definition of success before anything is drawn.</p></div>
+        </div>
+        <div class="process-step" data-step>
+          <div class="process-dot">02</div>
+          <div class="process-copy"><h3>Research</h3><p>User research and data review inform the brief — assumptions get tested, not assumed.</p></div>
+        </div>
+        <div class="process-step" data-step>
+          <div class="process-dot">03</div>
+          <div class="process-copy"><h3>Design</h3><p>Wireframes to high-fidelity systems, reviewed with your team at every milestone.</p></div>
+        </div>
+        <div class="process-step" data-step>
+          <div class="process-dot">04</div>
+          <div class="process-copy"><h3>Development</h3><p>Engineering builds against the approved spec, with staging environments open throughout.</p></div>
+        </div>
+        <div class="process-step" data-step>
+          <div class="process-dot">05</div>
+          <div class="process-copy"><h3>Launch</h3><p>QA, performance pass, and a handoff package your internal team can actually maintain.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+       ============================================================ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Client feedback</span>
+        <h2>What it's like to work with us.</h2>
+      </div>
+
+      <div class="testi-wrap reveal">
+        <button class="testi-arrow prev" id="testiPrev" aria-label="Previous testimonial"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+
+        <div class="testi-slide active" data-slide>
+          <p class="testi-quote">"Draftline treated our brand like a system, not a logo. Eighteen months later, that system is still holding up as we've tripled headcount."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&auto=format" alt="" loading="lazy">
+            <div><div class="testi-name">Maya Okafor</div><div class="testi-role">Co-founder, Northline Capital</div></div>
+          </div>
+        </div>
+
+        <div class="testi-slide" data-slide>
+          <p class="testi-quote">"The process document alone was worth the engagement. We finally understood why our old site wasn't converting."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=96&h=96&fit=crop&auto=format" alt="" loading="lazy">
+            <div><div class="testi-name">Daniel Reyes</div><div class="testi-role">Head of Growth, Ledgerly</div></div>
+          </div>
+        </div>
+
+        <div class="testi-slide" data-slide>
+          <p class="testi-quote">"Fast, direct, and unusually good at saying no to scope that wouldn't move the needle. Rare in this industry."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=96&h=96&fit=crop&auto=format" alt="" loading="lazy">
+            <div><div class="testi-name">Priya Nair</div><div class="testi-role">Founder, Almanac Roasters</div></div>
+          </div>
+        </div>
+
+        <button class="testi-arrow next" id="testiNext" aria-label="Next testimonial"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+
+        <div class="testi-nav" id="testiNav" role="tablist" aria-label="Testimonial selector">
+          <button class="testi-dot active" role="tab" aria-selected="true" aria-label="Testimonial 1"></button>
+          <button class="testi-dot" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
+          <button class="testi-dot" role="tab" aria-selected="false" aria-label="Testimonial 3"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRICING
+       ============================================================ -->
+  <section class="bordered-top bg-surface" id="pricing">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Pricing</span>
+        <h2>Fixed scope. Fixed price. No surprises.</h2>
+        <p>Every plan is a starting spec — every project is quoted precisely before work begins.</p>
+      </div>
+
+      <div class="pricing-grid reveal">
+        <div class="price-card">
+          <span class="price-name">Starter</span>
+          <div class="price-amount">$2,400 <span class="per">/ project</span></div>
+          <p class="price-desc">For a single focused deliverable — a landing page, a brand refresh, a launch asset kit.</p>
+          <ul class="price-feats">
+            <li>One core deliverable</li>
+            <li>Two revision rounds</li>
+            <li>2-week turnaround</li>
+            <li>Email support</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Choose Starter</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="price-badge">Most popular</span>
+          <span class="price-name">Professional</span>
+          <div class="price-amount">$6,800 <span class="per">/ project</span></div>
+          <p class="price-desc">For teams shipping a full product surface — brand, UI, and a production build together.</p>
+          <ul class="price-feats">
+            <li>Full design + build scope</li>
+            <li>Unlimited revision rounds</li>
+            <li>6-week turnaround</li>
+            <li>Dedicated project lead</li>
+            <li>Priority support line</li>
+          </ul>
+          <a href="#contact" class="btn btn-block">Choose Professional</a>
+        </div>
+
+        <div class="price-card">
+          <span class="price-name">Enterprise</span>
+          <div class="price-amount">Custom</div>
+          <p class="price-desc">For multi-workstream engagements spanning brand, product, and growth infrastructure.</p>
+          <ul class="price-feats">
+            <li>Multiple parallel workstreams</li>
+            <li>Embedded team model</li>
+            <li>Custom timeline</li>
+            <li>24/7 support</li>
+            <li>Quarterly strategy reviews</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+       ============================================================ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Questions</span>
+        <h2>Frequently asked questions.</h2>
+      </div>
+
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">How long does a typical project take? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Most single-deliverable projects run two to four weeks. Full brand-and-build engagements typically run six to twelve weeks depending on scope, which we confirm before signing.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you work with early-stage startups? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Yes — roughly a third of our active clients are pre-seed to Series A. We scope Starter-tier engagements specifically for teams that need one sharp deliverable rather than a full retainer.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What industries do you specialize in? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>We work primarily across fintech, retail and e-commerce, and B2B SaaS, though our process transfers well to any business with a clear customer and a measurable outcome.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can we start with a smaller pilot project? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Absolutely — the Starter plan exists for exactly this. Many Professional and Enterprise relationships begin as a single Starter-tier deliverable.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Who owns the final files and code? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>You do, in full, on final invoice payment. We hand off source files, repositories, and documentation your internal team can maintain independently.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How many revision rounds are included? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Starter includes two structured rounds. Professional and Enterprise include unlimited rounds within the agreed scope and timeline.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you offer ongoing support after launch? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Yes, through an optional maintenance retainer, or via our 24/7 support line included with Enterprise engagements.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What does the discovery phase actually involve? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Structured stakeholder interviews, a competitive and technical audit, and a written definition of success we both sign off on before design begins.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How is pricing determined for custom work? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Enterprise quotes are built from the same fixed-scope logic as our published plans, sized to the number of workstreams and the timeline you need.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What's the best way to get started? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Book a meeting through the contact section below. We'll ask a few scoping questions in advance so the first call can focus on your actual project.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT
+       ============================================================ -->
+  <section class="bordered-top bg-surface" id="about">
+    <div class="container about-grid">
+      <div class="reveal">
+        <span class="eyebrow">About Draftline</span>
+        <div class="about-copy">
+          <h2 style="font-family:var(--f-display); font-size:var(--step-h1); font-weight:500; margin-bottom:1rem; letter-spacing:-.01em;">Founded on a simple complaint.</h2>
+          <p>Draftline started in 2016 after our founders spent a decade inside agencies that treated every project as a one-off. Nothing compounded. Nothing was documented. We built Draftline to work the opposite way — every engagement produces a system the client can build on long after we've left.</p>
+          <p><strong>Mission:</strong> give growing companies the same calibre of brand and product thinking that's usually reserved for enterprise budgets.</p>
+          <p><strong>Vision:</strong> a studio measured by how little its clients need it a year later, not how much.</p>
+        </div>
+        <div class="about-values">
+          <div class="value-item"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i><h4>Precision</h4><p>Every deliverable specced before it's designed.</p></div>
+          <div class="value-item"><i class="fa-solid fa-handshake" aria-hidden="true"></i><h4>Candor</h4><p>We say no to scope that won't move your numbers.</p></div>
+          <div class="value-item"><i class="fa-solid fa-bolt" aria-hidden="true"></i><h4>Velocity</h4><p>Fixed sprints, visible progress, no idle weeks.</p></div>
+          <div class="value-item"><i class="fa-solid fa-seedling" aria-hidden="true"></i><h4>Durability</h4><p>Systems built to outlast the person who commissioned them.</p></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="about-timeline">
+          <div class="tl-item"><span class="tl-year">2016</span><div class="tl-copy"><h4>Studio founded</h4><p>Opened with three people and one client, in a shared workspace.</p></div></div>
+          <div class="tl-item"><span class="tl-year">2018</span><div class="tl-copy"><h4>First enterprise engagement</h4><p>Brought development in-house to close the design-to-build gap.</p></div></div>
+          <div class="tl-item"><span class="tl-year">2021</span><div class="tl-copy"><h4>Marketing practice launched</h4><p>Added growth and lifecycle marketing as a core discipline.</p></div></div>
+          <div class="tl-item"><span class="tl-year">2023</span><div class="tl-copy"><h4>100th client milestone</h4><p>Crossed 100 completed engagements across nine industries.</p></div></div>
+          <div class="tl-item"><span class="tl-year">2026</span><div class="tl-copy"><h4>Applied AI practice</h4><p>Formalised prompt engineering and workflow automation as a service line.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+       ============================================================ -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Let's spec your next project.</h2>
+        <p>Tell us where things stand and where you want to be. We reply to every enquiry within one business day.</p>
+
+        <div class="contact-line"><i class="fa-solid fa-envelope" aria-hidden="true"></i> hello@draftline.studio</div>
+        <div class="contact-line"><i class="fa-solid fa-phone" aria-hidden="true"></i> +1 (415) 555-0142</div>
+        <div class="contact-line"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 214 Bryant Street, San Francisco, CA</div>
+
+        <div class="social-row">
+          <a href="#" aria-label="Draftline on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Draftline on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Draftline on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Draftline on Dribbble"><i class="fa-brands fa-dribbble" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="case-media" style="margin-top:2rem; aspect-ratio:16/9;" role="img" aria-label="Map placeholder showing studio location">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&h=506&fit=crop&auto=format" alt="Map placeholder showing the Draftline studio location in San Francisco" loading="lazy">
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" required autocomplete="name" placeholder="Jordan Lee">
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" required autocomplete="email" placeholder="jordan@company.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="cf-phone">Phone</label>
+            <input type="tel" id="cf-phone" name="phone" autocomplete="tel" placeholder="+1 (555) 000-0000">
+          </div>
+          <div class="field">
+            <label for="cf-budget">Estimated budget</label>
+            <input type="text" id="cf-budget" name="budget" placeholder="$5,000 – $10,000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" required placeholder="Tell us about the project…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-block" style="width:100%;">Send message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        <p class="form-note">By submitting, you agree to be contacted about your enquiry. We never share your details.</p>
+        <div class="form-success" id="formSuccess" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Thanks — your message has been sent. We'll reply within one business day.</div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="logo"><span class="mark" aria-hidden="true">DL</span>Draftline</a>
+      <p>A digital systems studio for brand, product, and growth — drafted to spec, built to last.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <label for="nl-email" class="sr-only" style="position:absolute; width:1px; height:1px; overflow:hidden;">Email address</label>
+        <input type="email" id="nl-email" placeholder="Your email" required>
+        <button type="submit" aria-label="Subscribe to newsletter"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </form>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#work">Portfolio</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Brand identity</a></li>
+        <li><a href="#services">UI / UX design</a></li>
+        <li><a href="#services">Web development</a></li>
+        <li><a href="#services">Digital marketing</a></li>
+        <li><a href="#services">E-commerce</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Studio</h4>
+      <ul>
+        <li>214 Bryant Street</li>
+        <li>San Francisco, CA 94107</li>
+        <li>hello@draftline.studio</li>
+        <li>+1 (415) 555-0142</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> Draftline Studio. All rights reserved.</span>
+    <div class="social-row">
+      <a href="#" aria-label="Draftline on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+      <a href="#" aria-label="Draftline on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      <a href="#" aria-label="Draftline on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   J1. HEADER — sticky shrink on scroll
+   ============================================================ */
+const header = document.getElementById('siteHeader');
+const onScroll = () => {
+  header.classList.toggle('scrolled', window.scrollY > 24);
+};
+document.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ============================================================
+   J2. MOBILE MENU
+   ============================================================ */
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function closeMobileMenu(){
+  mobileMenu.classList.remove('open');
+  hamburgerBtn.setAttribute('aria-expanded', 'false');
+  hamburgerBtn.setAttribute('aria-label', 'Open menu');
+  document.body.style.overflow = '';
+}
+function openMobileMenu(){
+  mobileMenu.classList.add('open');
+  hamburgerBtn.setAttribute('aria-expanded', 'true');
+  hamburgerBtn.setAttribute('aria-label', 'Close menu');
+  document.body.style.overflow = 'hidden';
+}
+hamburgerBtn.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.contains('open');
+  isOpen ? closeMobileMenu() : openMobileMenu();
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
+
+/* ============================================================
+   J3. REVEAL ON SCROLL
+   ============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ============================================================
+   J4. COUNTER ANIMATION (hero stats)
+   ============================================================ */
+const counters = document.querySelectorAll('.counter');
+function animateCounter(el){
+  const target = parseInt(el.dataset.target, 10);
+  const duration = 1400;
+  const start = performance.now();
+  function tick(now){
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target);
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.6 });
+counters.forEach(c => counterObserver.observe(c));
+
+/* ============================================================
+   J5. PROCESS TIMELINE FILL
+   ============================================================ */
+const steps = document.querySelectorAll('.process-step');
+const fill = document.getElementById('processFill');
+const stepObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+  });
+  const visibleCount = document.querySelectorAll('.process-step.is-visible').length;
+  fill.style.height = (visibleCount / steps.length * 100) + '%';
+}, { threshold: 0.5 });
+steps.forEach(s => stepObserver.observe(s));
+
+/* ============================================================
+   J6. TESTIMONIAL SLIDER
+   ============================================================ */
+const slides = document.querySelectorAll('[data-slide]');
+const dots = document.querySelectorAll('.testi-dot');
+let testiIndex = 0;
+let testiTimer;
+
+function showSlide(i){
+  slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+  dots.forEach((d, idx) => {
+    d.classList.toggle('active', idx === i);
+    d.setAttribute('aria-selected', idx === i ? 'true' : 'false');
+  });
+  testiIndex = i;
+}
+function nextSlide(){ showSlide((testiIndex + 1) % slides.length); }
+function prevSlide(){ showSlide((testiIndex - 1 + slides.length) % slides.length); }
+
+document.getElementById('testiNext').addEventListener('click', () => { nextSlide(); resetTestiTimer(); });
+document.getElementById('testiPrev').addEventListener('click', () => { prevSlide(); resetTestiTimer(); });
+dots.forEach((dot, idx) => dot.addEventListener('click', () => { showSlide(idx); resetTestiTimer(); }));
+
+function resetTestiTimer(){
+  clearInterval(testiTimer);
+  testiTimer = setInterval(nextSlide, 6000);
+}
+resetTestiTimer();
+
+/* ============================================================
+   J7. FAQ ACCORDION
+   ============================================================ */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const btn = item.querySelector('.faq-q');
+  const answer = item.querySelector('.faq-a');
+  if (item.classList.contains('open')) answer.style.maxHeight = answer.scrollHeight + 'px';
+
+  btn.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(openItem => {
+      if (openItem !== item){
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        openItem.querySelector('.faq-a').style.maxHeight = null;
+      }
+    });
+    item.classList.toggle('open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+    answer.style.maxHeight = !isOpen ? answer.scrollHeight + 'px' : null;
+  });
+});
+
+/* ============================================================
+   J8. CONTACT FORM
+   ============================================================ */
+const contactForm = document.getElementById('contactForm');
+const formSuccess = document.getElementById('formSuccess');
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!contactForm.checkValidity()){
+    contactForm.reportValidity();
+    return;
+  }
+  formSuccess.classList.add('show');
+  contactForm.reset();
+});
+
+/* ============================================================
+   J9. NEWSLETTER FORM
+   ============================================================ */
+document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('nl-email');
+  const btn = e.target.querySelector('button');
+  const icon = btn.querySelector('i');
+  icon.className = 'fa-solid fa-check';
+  input.value = '';
+  setTimeout(() => { icon.className = 'fa-solid fa-arrow-right'; }, 2200);
+});
+
+/* ============================================================
+   J10. BUTTON RIPPLE EFFECT
+   ============================================================ */
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', function(e){
+    const rect = this.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 650);
+  });
+});
+
+/* ============================================================
+   J11. FOOTER YEAR
+   ============================================================ */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
